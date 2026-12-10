@@ -370,12 +370,13 @@ function renderItem(){
   if(state.ptr>=state.queue.length){ renderResults(); return; }
   const item=state.queue[state.ptr];
   if(item.type==="round"){
+    const startLabels=["Open the first book","Step into the middle stacks","Descend into the deep archive"];
     view(
       '<div class="card roundcard">'+
         '<div class="rnum">Round '+(item.ri+1)+' of '+ROUNDS.length+'</div>'+
         '<h2>'+esc(item.name.split(": ")[1]||item.name)+'</h2>'+
         '<p class="lede">'+esc(item.blurb)+' '+item.count+' questions.</p>'+
-        '<div class="btnrow"><button class="btn" id="nextbtn" onclick="advance()">Open the first book</button></div>'+
+        '<div class="btnrow"><button class="btn" id="nextbtn" onclick="advance()">'+(startLabels[item.ri]||"Continue")+'</button></div>'+
       '</div>'
     );
     return;
